@@ -12,10 +12,12 @@ import { useResume } from '@/store/resume-store';
 import { generateAboutSection } from '@/ai/flows/generate-about-section';
 import { Plus, Trash2, Sparkles, Loader2, Save } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 export default function ProfilePage() {
   const { data, updateBasics, updateAbout, addExperience, updateExperience, removeExperience, addEducation, updateEducation, removeEducation } = useResume();
   const { toast } = useToast();
+  const router = useRouter();
   const [isGenerating, setIsGenerating] = useState(false);
 
   const handleBasicsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -64,8 +66,10 @@ export default function ProfilePage() {
   const handleSaveProfile = () => {
     toast({
       title: "Profile Saved",
-      description: "All your changes have been successfully saved to your local storage.",
+      description: "All your changes have been successfully saved.",
     });
+    // Redirect to the preview page to show the results
+    router.push('/preview');
   };
 
   return (
