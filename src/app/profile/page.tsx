@@ -61,8 +61,15 @@ export default function ProfilePage() {
     }
   };
 
+  const handleSaveProfile = () => {
+    toast({
+      title: "Profile Saved",
+      description: "All your changes have been successfully saved to your local storage.",
+    });
+  };
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 pb-10">
       <div className="flex flex-col gap-1">
         <h2 className="text-3xl font-bold tracking-tight">Your Profile</h2>
         <p className="text-muted-foreground">Manage your core resume information here.</p>
@@ -262,6 +269,12 @@ export default function ProfilePage() {
           </div>
         </TabsContent>
       </Tabs>
+
+      <div className="pt-6 border-t flex justify-end">
+        <Button size="lg" className="gap-2 px-8 font-bold shadow-lg" onClick={handleSaveProfile}>
+          <Save className="w-5 h-5" /> Save Profile Changes
+        </Button>
+      </div>
     </div>
   );
 }
