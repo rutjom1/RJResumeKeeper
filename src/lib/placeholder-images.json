@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Professional background",
+      "imageUrl": "https://images.unsplash.com/photo-1718220216044-006f43e3a9b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwcm9mZXNzaW9uYWwlMjB3b3Jrc3BhY2V8ZW58MHx8fHwxNzcxNDg3NDk5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional workspace"
+    },
+    {
+      "id": "avatar-placeholder",
+      "description": "User avatar placeholder",
+      "imageUrl": "https://i.postimg.cc/cJrMP7Xc/Ruth-Jomy.png",
+      "imageHint": "professional headshot"
+    },
+    {
+      "id": "footer-logo-bg",
+      "description": "Background for footer logo",
+      "imageUrl": "https://images.unsplash.com/photo-1579548122080-c35fd6820ecb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhYnN0cmFjdCUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzcxNDkwOTQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract technology"
+    }
+  ]
 }
