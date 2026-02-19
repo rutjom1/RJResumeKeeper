@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Professional background",
+      "imageUrl": "https://picsum.photos/seed/resumekeeper-bg/1200/400",
+      "imageHint": "professional workspace"
+    },
+    {
+      "id": "avatar-placeholder",
+      "description": "User avatar placeholder",
+      "imageUrl": "https://picsum.photos/seed/resumekeeper-avatar/150/150",
+      "imageHint": "professional headshot"
+    }
+  ]
+}
