@@ -3,7 +3,7 @@
     {
       "id": "hero-bg",
       "description": "Professional background",
-      "imageUrl": "https://picsum.photos/seed/resumekeeper-bg/1200/400",
+      "imageUrl": "https://images.unsplash.com/photo-1718220216044-006f43e3a9b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwcm9mZXNzaW9uYWwlMjB3b3Jrc3BhY2V8ZW58MHx8fHwxNzcxNDg3NDk5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "professional workspace"
     },
     {
@@ -15,8 +15,14 @@
     {
       "id": "footer-logo-bg",
       "description": "Background for footer logo",
-      "imageUrl": "https://picsum.photos/seed/rk-footer-bg/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1579548122080-c35fd6820ecb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhYnN0cmFjdCUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzcxNDkwOTQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "abstract technology"
+    },
+    {
+      "id": "resumekeeper-logo",
+      "description": "ResumeKeeper main logo",
+      "imageUrl": "https://i.postimg.cc/x1WPmxvK/Resume-Keeper.png",
+      "imageHint": "company logo"
     }
   ]
 }
