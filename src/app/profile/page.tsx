@@ -10,9 +10,10 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useResume } from '@/store/resume-store';
 import { generateAboutSection } from '@/ai/flows/generate-about-section';
-import { Plus, Trash2, Sparkles, Loader2, Save } from 'lucide-react';
+import { Plus, Trash2, Sparkles, Loader2, Save, HelpCircle, AlertCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function ProfilePage() {
   const { data, updateBasics, updateAbout, addExperience, updateExperience, removeExperience, addEducation, updateEducation, removeEducation } = useResume();
@@ -26,6 +27,10 @@ export default function ProfilePage() {
 
   const handleSkillsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     updateBasics({ ...data.basics, skills: e.target.value.split(',').map(s => s.trim()) });
+  };
+
+  const handleAboutChange = (field: string, value: any) => {
+    updateAbout({ ...data.about, [field]: value });
   };
 
   const handleGenerateAbout = async () => {
@@ -52,10 +57,21 @@ export default function ProfilePage() {
           institution: e.institution,
           year: e.year
         })),
-        skills: data.basics.skills
+        skills: data.basics.skills,
+        targetOccupation: data.about.targetOccupation
       });
-      updateAbout({ paragraph: result.aboutParagraph, shortBio: result.shortBio });
-      toast({ title: "Bio Generated", description: "Your about section has been updated using AI." });
+      
+      updateAbout({ 
+        ...data.about,
+        paragraph: result.aboutParagraph, 
+        shortBio: result.shortBio,
+        suggestions: result.suggestions
+      });
+
+      toast({ 
+        title: "Bio & Suggestions Generated", 
+        description: "Your profile has been updated with AI-driven content and career advice." 
+      });
     } catch (error) {
       toast({ variant: "destructive", title: "Generation Failed", description: "Could not generate bio at this time." });
     } finally {
@@ -68,7 +84,6 @@ export default function ProfilePage() {
       title: "Profile Saved",
       description: "All your changes have been successfully saved.",
     });
-    // Redirect to the preview page to show the results
     router.push('/preview');
   };
 
@@ -76,13 +91,13 @@ export default function ProfilePage() {
     <div className="space-y-8 pb-10">
       <div className="flex flex-col gap-1">
         <h2 className="text-3xl font-bold tracking-tight">Your Profile</h2>
-        <p className="text-muted-foreground">Manage your core resume information here.</p>
+        <p className="text-muted-foreground">Manage your core resume information and get AI-powered career coaching.</p>
       </div>
 
       <Tabs defaultValue="basics" className="w-full">
         <TabsList className="grid w-full grid-cols-4 mb-8">
           <TabsTrigger value="basics">Basics</TabsTrigger>
-          <TabsTrigger value="about">About</TabsTrigger>
+          <TabsTrigger value="about">About & AI</TabsTrigger>
           <TabsTrigger value="experience">Experience</TabsTrigger>
           <TabsTrigger value="education">Education</TabsTrigger>
         </TabsList>
@@ -101,7 +116,7 @@ export default function ProfilePage() {
                   <Input id="name" name="name" value={data.basics.name} onChange={handleBasicsChange} placeholder="John Doe" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="headline">Professional Headline</Label>
+                  <Label htmlFor="headline">Current Title</Label>
                   <Input id="headline" name="headline" value={data.basics.headline} onChange={handleBasicsChange} placeholder="Senior Product Designer" />
                 </div>
               </div>
@@ -127,33 +142,66 @@ export default function ProfilePage() {
           </Card>
         </TabsContent>
 
-        {/* ABOUT */}
-        <TabsContent value="about">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <div>
-                <CardTitle>About Section</CardTitle>
-                <CardDescription>Tell the story of your professional journey.</CardDescription>
-              </div>
-              <Button 
-                variant="outline" 
-                size="sm" 
-                className="gap-2 border-primary text-primary hover:bg-accent" 
-                onClick={handleGenerateAbout}
-                disabled={isGenerating}
-              >
-                {isGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                AI Assist
-              </Button>
+        {/* ABOUT & AI */}
+        <TabsContent value="about" className="space-y-6">
+          <Card className="border-primary/20 bg-primary/5">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-primary" /> AI Career Assist
+              </CardTitle>
+              <CardDescription>Enter the job you're aiming for and let AI tailor your bio and ask you improvement questions.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6 pt-4">
+            <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="paragraph">Professional Summary (80-120 words)</Label>
+                <Label htmlFor="targetOccupation">Target Occupation</Label>
+                <div className="flex gap-2">
+                  <Input 
+                    id="targetOccupation" 
+                    value={data.about.targetOccupation} 
+                    onChange={(e) => handleAboutChange('targetOccupation', e.target.value)} 
+                    placeholder="e.g. Senior Software Engineer, Marketing Manager..."
+                    className="bg-white"
+                  />
+                  <Button 
+                    onClick={handleGenerateAbout} 
+                    disabled={isGenerating}
+                    className="gap-2 shrink-0"
+                  >
+                    {isGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                    Generate
+                  </Button>
+                </div>
+              </div>
+
+              {data.about.suggestions && data.about.suggestions.length > 0 && (
+                <Alert className="bg-white border-primary/20">
+                  <HelpCircle className="h-4 w-4 text-primary" />
+                  <AlertTitle className="font-bold">Career Coaching Questions</AlertTitle>
+                  <AlertDescription>
+                    <ul className="mt-2 space-y-2 list-disc list-inside text-sm">
+                      {data.about.suggestions.map((q, i) => (
+                        <li key={i} className="text-foreground/80">{q}</li>
+                      ))}
+                    </ul>
+                  </AlertDescription>
+                </Alert>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Professional Summary</CardTitle>
+              <CardDescription>Generated or manual summary of your career.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="paragraph">Summary (80-120 words)</Label>
                 <Textarea 
                   id="paragraph" 
                   className="min-h-[150px]" 
                   value={data.about.paragraph} 
-                  onChange={(e) => updateAbout({ ...data.about, paragraph: e.target.value })} 
+                  onChange={(e) => handleAboutChange('paragraph', e.target.value)} 
                   placeholder="Write a few paragraphs about your career..."
                 />
                 <p className="text-xs text-muted-foreground text-right">
@@ -165,7 +213,7 @@ export default function ProfilePage() {
                 <Input 
                   id="shortBio" 
                   value={data.about.shortBio} 
-                  onChange={(e) => updateAbout({ ...data.about, shortBio: e.target.value })} 
+                  onChange={(e) => handleAboutChange('shortBio', e.target.value)} 
                   placeholder="Concise intro for your profile card..."
                 />
               </div>
@@ -202,7 +250,7 @@ export default function ProfilePage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-xs uppercase tracking-wider font-bold">Key Responsibilities (Exactly 3)</Label>
+                    <Label className="text-xs uppercase tracking-wider font-bold">Key Responsibilities</Label>
                     <div className="space-y-2">
                       {[0, 1, 2].map((idx) => (
                         <div key={idx} className="flex gap-2 items-center">

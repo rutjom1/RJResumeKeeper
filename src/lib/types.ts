@@ -11,6 +11,8 @@ export interface ResumeBasics {
 export interface ResumeAbout {
   paragraph: string;
   shortBio: string;
+  targetOccupation: string;
+  suggestions: string[];
 }
 
 export interface ResumeExperience {

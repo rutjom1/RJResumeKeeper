@@ -1,8 +1,9 @@
+
 'use server';
 /**
- * @fileOverview A Genkit flow for generating an 'About' section and a short bio.
+ * @fileOverview A Genkit flow for generating an 'About' section, short bio, and career improvement questions.
  *
- * - generateAboutSection - A function that handles the generation of 'About' paragraph and short bio.
+ * - generateAboutSection - A function that handles the generation of 'About' paragraph, short bio, and suggestions.
  * - GenerateAboutSectionInput - The input type for the generateAboutSection function.
  * - GenerateAboutSectionOutput - The return type for the generateAboutSection function.
  */
@@ -15,28 +16,32 @@ const GenerateAboutSectionInputSchema = z.object({
     z.object({
       title: z.string().describe('Job title'),
       company: z.string().describe('Company name'),
-      duration: z.string().describe('Employment duration (e.g., "Jan 2020 - Dec 2022")'),
-      responsibilities: z.array(z.string()).describe('List of key responsibilities and achievements'),
+      duration: z.string().describe('Employment duration'),
+      responsibilities: z.array(z.string()).describe('List of key responsibilities'),
     })
   ).describe('List of professional experiences'),
   education: z.array(
     z.object({
-      degree: z.string().describe('Degree obtained (e.g., "Master of Science")'),
+      degree: z.string().describe('Degree obtained'),
       institution: z.string().describe('Educational institution'),
-      year: z.string().describe('Graduation year or period (e.g., "2021")'),
+      year: z.string().describe('Graduation year'),
     })
   ).describe('List of educational background'),
-  skills: z.array(z.string()).describe('List of professional skills (e.g., "JavaScript", "Project Management")'),
+  skills: z.array(z.string()).describe('List of professional skills'),
+  targetOccupation: z.string().optional().describe('The specific job role the user is aiming for'),
 });
 export type GenerateAboutSectionInput = z.infer<typeof GenerateAboutSectionInputSchema>;
 
 const GenerateAboutSectionOutputSchema = z.object({
   aboutParagraph: z
     .string()
-    .describe('An 80-120 word paragraph describing the user, summarizing their professional journey, key strengths, and career aspirations.'),
+    .describe('An 80-120 word paragraph summarizing professional journey and aspirations.'),
   shortBio: z
     .string()
-    .describe('A 1-2 sentence short biography of the user, suitable for a quick introduction.'),
+    .describe('A 1-2 sentence impact bio.'),
+  suggestions: z
+    .array(z.string())
+    .describe('A list of 3-5 specific questions or suggestions to improve the resume for the target occupation.'),
 });
 export type GenerateAboutSectionOutput = z.infer<typeof GenerateAboutSectionOutputSchema>;
 
@@ -50,46 +55,29 @@ const generateAboutSectionPrompt = ai.definePrompt({
   name: 'generateAboutSectionPrompt',
   input: {schema: GenerateAboutSectionInputSchema},
   output: {schema: GenerateAboutSectionOutputSchema},
-  prompt: `You are an expert career coach and content writer. Your task is to generate a professional 'About' section paragraph and a concise 'Short Bio' based on the provided profile details.
+  prompt: `You are an expert career coach and professional writer. Your goal is to help the user build a powerful resume summary and provide actionable advice.
 
-Generate an 'About' paragraph that is between 80 and 120 words. This paragraph should summarize the individual's professional journey, key strengths, and career aspirations, drawing insights from their experience, education, and skills. Maintain a professional, confident, and engaging tone.
+Target Occupation: {{#if targetOccupation}}{{{targetOccupation}}}{{else}}General Professional{{/if}}
 
-Generate a 'Short Bio' that is 1-2 sentences long. This should be a very brief, impactful summary suitable for a quick introduction or a social media profile.
+1. Generate an 'About' paragraph (80-120 words) that summarizes their journey. If a Target Occupation is provided, tailor the keywords and tone to that specific industry.
+2. Generate a 1-2 sentence 'Short Bio' for their profile card.
+3. Provide 3-5 'Career Improvement Questions'. These should be specific questions the user should answer to "change" or improve their experience/projects/skills sections to better align with the Target Occupation.
 
-Here are the user's profile details:
-
+User Details:
 Experience:
-{{#if experience}}
 {{#each experience}}
-- Title: {{{title}}}, Company: {{{company}}}, Duration: {{{duration}}}
-  Responsibilities:
-  {{#each responsibilities}}
-  - {{{this}}}
-  {{/each}}
+- {{{title}}} at {{{company}}} ({{{duration}}})
+  Responsibilities: {{#each responsibilities}}- {{{this}}} {{/each}}
 {{/each}}
-{{else}}
-No experience provided.
-{{/if}}
+
+Skills: {{{skills}}}
 
 Education:
-{{#if education}}
 {{#each education}}
-- Degree: {{{degree}}}, Institution: {{{institution}}}, Year: {{{year}}}
+- {{{degree}}}, {{{institution}}} ({{{year}}})
 {{/each}}
-{{else}}
-No education provided.
-{{/if}}
 
-Skills:
-{{#if skills}}
-{{#each skills}}
-- {{{this}}}
-{{/each}}
-{{else}}
-No skills provided.
-{{/if}}
-
-Please format your response as a JSON object with two fields: 'aboutParagraph' and 'shortBio'.`,
+Please return as JSON with 'aboutParagraph', 'shortBio', and 'suggestions'.`,
 });
 
 const generateAboutSectionFlow = ai.defineFlow(

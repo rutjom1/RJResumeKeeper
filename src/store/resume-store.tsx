@@ -21,7 +21,7 @@ interface ResumeContextType {
 
 const DEFAULT_DATA: ResumeData = {
   basics: { name: '', email: '', phone: '', location: '', headline: '', skills: [] },
-  about: { paragraph: '', shortBio: '' },
+  about: { paragraph: '', shortBio: '', targetOccupation: '', suggestions: [] },
   experience: [],
   education: [],
   projects: []
