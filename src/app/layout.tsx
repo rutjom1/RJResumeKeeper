@@ -6,8 +6,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { Navbar } from '@/components/navbar';
 
 export const metadata: Metadata = {
-  title: 'ResumeKeeper - Professional Portfolio Builder',
-  description: 'Create and maintain your online resume and portfolio with AI assistance.',
+  title: 'ResumeKeeper - AI Resume Generator',
+  description: 'Create and maintain your professional portfolio with AI assistance.',
 };
 
 export default function RootLayout({
@@ -27,10 +27,16 @@ export default function RootLayout({
           <div className="min-h-screen flex flex-col">
             <header className="bg-white border-b border-border py-4 sticky top-0 z-40">
               <div className="max-w-4xl mx-auto px-4 flex justify-between items-center">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold">R</div>
-                  <h1 className="text-xl font-headline font-bold text-primary tracking-tight">ResumeKeeper</h1>
-                </div>
+                <a 
+                  href="https://9000-firebase-studio-1771497833552.cluster-omu5xfjeevhmgwf75twfksi4vc.cloudworkstations.dev"
+                  className="flex items-center gap-3 group transition-all"
+                >
+                  <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl group-hover:scale-105 transition-transform">R</div>
+                  <div className="flex flex-col">
+                    <h1 className="text-xl font-headline font-bold text-primary tracking-tight leading-none">ResumeKeeper</h1>
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground mt-1">AI Resume Generator</span>
+                  </div>
+                </a>
                 <Navbar />
               </div>
             </header>
