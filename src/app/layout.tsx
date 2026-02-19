@@ -4,6 +4,7 @@ import './globals.css';
 import { ResumeProvider } from '@/store/resume-store';
 import { Toaster } from '@/components/ui/toaster';
 import { Navbar } from '@/components/navbar';
+import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: 'ResumeKeeper - AI Resume Generator',
@@ -43,6 +44,34 @@ export default function RootLayout({
             <main className="flex-1 max-w-4xl mx-auto w-full px-4 py-8">
               {children}
             </main>
+            <footer className="bg-white border-t border-border py-12 mt-12">
+              <div className="max-w-4xl mx-auto px-4 flex flex-col items-center gap-6">
+                <a 
+                  href="https://9000-firebase-studio-1771497833552.cluster-omu5xfjeevhmgwf75twfksi4vc.cloudworkstations.dev"
+                  className="flex flex-col items-center gap-4 group transition-all text-center"
+                >
+                  <div className="relative w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white font-bold text-3xl shadow-lg group-hover:shadow-primary/20 group-hover:-translate-y-1 transition-all overflow-hidden">
+                    <Image 
+                      src="https://picsum.photos/seed/rk-footer-bg/200/200"
+                      alt="ResumeKeeper Logo"
+                      fill
+                      className="object-cover opacity-20 mix-blend-overlay"
+                      data-ai-hint="abstract technology"
+                    />
+                    <span className="relative z-10">R</span>
+                  </div>
+                  <div className="space-y-1">
+                    <h2 className="text-2xl font-headline font-bold text-primary tracking-tight">ResumeKeeper</h2>
+                    <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest">AI Resume Generator</p>
+                  </div>
+                </a>
+                <div className="text-xs text-muted-foreground flex items-center gap-2 pt-4 border-t w-full justify-center">
+                   <span>&copy; 2025 ResumeKeeper</span>
+                   <span className="text-border">•</span>
+                   <span>Built with Intelligence</span>
+                </div>
+              </div>
+            </footer>
           </div>
           <Toaster />
         </ResumeProvider>

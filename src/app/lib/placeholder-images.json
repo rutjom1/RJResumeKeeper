@@ -12,6 +12,12 @@
       "description": "User avatar placeholder",
       "imageUrl": "https://picsum.photos/seed/resumekeeper-avatar/150/150",
       "imageHint": "professional headshot"
+    },
+    {
+      "id": "footer-logo-bg",
+      "description": "Background for footer logo",
+      "imageUrl": "https://picsum.photos/seed/rk-footer-bg/200/200",
+      "imageHint": "abstract technology"
     }
   ]
 }
