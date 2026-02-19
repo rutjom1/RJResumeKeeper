@@ -1,4 +1,3 @@
-
 {
   "placeholderImages": [
     {
@@ -10,7 +9,7 @@
     {
       "id": "avatar-placeholder",
       "description": "User avatar placeholder",
-      "imageUrl": "https://picsum.photos/seed/resumekeeper-avatar/150/150",
+      "imageUrl": "https://i.postimg.cc/cJrMP7Xc/Ruth-Jomy.png",
       "imageHint": "professional headshot"
     },
     {

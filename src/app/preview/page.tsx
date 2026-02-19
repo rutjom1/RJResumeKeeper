@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from 'react';
@@ -7,9 +6,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Mail, Phone, MapPin, ExternalLink, Briefcase, GraduationCap, Code2, Globe, User } from 'lucide-react';
 import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function PreviewPage() {
   const { data } = useResume();
+  const avatarPlaceholder = PlaceHolderImages.find(img => img.id === 'avatar-placeholder')?.imageUrl || '';
 
   // Show a default state even if name is missing so user doesn't see a blank screen
   const hasData = data.basics.name || data.experience.length > 0 || data.projects.length > 0 || data.education.length > 0;
@@ -39,7 +40,7 @@ export default function PreviewPage() {
       <section className="text-center space-y-6">
         <div className="relative w-32 h-32 mx-auto">
           <Image 
-            src={`https://picsum.photos/seed/${data.basics.name?.length || 'default'}/150/150`} 
+            src={avatarPlaceholder} 
             alt={data.basics.name || 'Profile Picture'}
             fill
             className="rounded-full object-cover border-4 border-white shadow-xl"
