@@ -5,6 +5,7 @@ import { ResumeProvider } from '@/store/resume-store';
 import { Toaster } from '@/components/ui/toaster';
 import { Navbar } from '@/components/navbar';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'ResumeKeeper - AI Resume Generator',
@@ -28,8 +29,8 @@ export default function RootLayout({
           <div className="min-h-screen flex flex-col">
             <header className="bg-white border-b border-border py-4 sticky top-0 z-40">
               <div className="max-w-4xl mx-auto px-4 flex justify-between items-center">
-                <a 
-                  href="https://9000-firebase-studio-1771497833552.cluster-omu5xfjeevhmgwf75twfksi4vc.cloudworkstations.dev"
+                <Link 
+                  href="/"
                   className="flex items-center gap-3 group transition-all"
                 >
                   <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl group-hover:scale-105 transition-transform">R</div>
@@ -37,7 +38,7 @@ export default function RootLayout({
                     <h1 className="text-xl font-headline font-bold text-primary tracking-tight leading-none">ResumeKeeper</h1>
                     <span className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground mt-1">AI Resume Generator</span>
                   </div>
-                </a>
+                </Link>
                 <Navbar />
               </div>
             </header>
@@ -46,8 +47,8 @@ export default function RootLayout({
             </main>
             <footer className="bg-white border-t border-border py-12 mt-12">
               <div className="max-w-4xl mx-auto px-4 flex flex-col items-center gap-6">
-                <a 
-                  href="https://9000-firebase-studio-1771497833552.cluster-omu5xfjeevhmgwf75twfksi4vc.cloudworkstations.dev"
+                <Link 
+                  href="/"
                   className="flex flex-col items-center gap-4 group transition-all text-center"
                 >
                   <div className="relative w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white font-bold text-3xl shadow-lg group-hover:shadow-primary/20 group-hover:-translate-y-1 transition-all overflow-hidden">
@@ -64,7 +65,7 @@ export default function RootLayout({
                     <h2 className="text-2xl font-headline font-bold text-primary tracking-tight">ResumeKeeper</h2>
                     <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest">AI Resume Generator</p>
                   </div>
-                </a>
+                </Link>
                 <div className="text-xs text-muted-foreground flex items-center gap-2 pt-4 border-t w-full justify-center">
                    <span>&copy; 2025 ResumeKeeper</span>
                    <span className="text-border">•</span>
