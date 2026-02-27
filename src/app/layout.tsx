@@ -36,13 +36,15 @@ export default function RootLayout({
                   href={externalLink}
                   className="flex items-center gap-3 group transition-all"
                 >
-                  <div className="relative w-10 h-10 group-hover:scale-105 transition-transform">
-                    <Image 
-                      src={logoUrl}
-                      alt="ResumeKeeper Logo"
-                      fill
-                      className="object-contain"
-                    />
+                  <div className="relative w-12 h-12 group-hover:scale-105 transition-transform bg-accent rounded-xl p-1.5 border border-primary/10 shadow-inner flex items-center justify-center">
+                    <div className="relative w-full h-full">
+                      <Image 
+                        src={logoUrl}
+                        alt="ResumeKeeper Logo"
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
                   </div>
                   <div className="flex flex-col">
                     <h1 className="text-xl font-headline font-bold text-primary tracking-tight leading-none">ResumeKeeper</h1>
@@ -61,14 +63,16 @@ export default function RootLayout({
                   href={externalLink}
                   className="flex flex-col items-center gap-4 group transition-all text-center"
                 >
-                  <div className="relative w-20 h-20 shadow-xl group-hover:shadow-primary/20 group-hover:-translate-y-1 transition-all overflow-hidden rounded-2xl bg-white border">
-                    <Image 
-                      src={logoUrl}
-                      alt="ResumeKeeper Logo"
-                      fill
-                      className="object-contain p-2"
-                      data-ai-hint="company logo"
-                    />
+                  <div className="relative w-24 h-24 shadow-2xl group-hover:shadow-primary/20 group-hover:-translate-y-1 transition-all overflow-hidden rounded-3xl bg-accent border-2 border-primary/5 p-4 flex items-center justify-center">
+                    <div className="relative w-full h-full">
+                      <Image 
+                        src={logoUrl}
+                        alt="ResumeKeeper Logo"
+                        fill
+                        className="object-contain"
+                        data-ai-hint="company logo"
+                      />
+                    </div>
                   </div>
                   <div className="space-y-1">
                     <h2 className="text-2xl font-headline font-bold text-primary tracking-tight">ResumeKeeper</h2>
